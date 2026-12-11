@@ -47,7 +47,7 @@ def main(req, res):
         )
 
         # Fetch and store phone number prefixes
-        server_response = locale.get_countries_phones()
+        server_response = locale.list_countries_phones()
         phone_prefix_list = server_response['phones']
 
     # Get phone prefix
