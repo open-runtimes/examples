@@ -5,5 +5,4 @@ oauthlib==4.0.1
 python-dotenv==1.2.4
 requests==2.34.2
 requests-oauthlib==2.0.0
-tweepy==4.17.0
 urllib3==2.8.0
