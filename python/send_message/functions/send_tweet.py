@@ -1,4 +1,5 @@
-import tweepy
+import requests
+from requests_oauthlib import OAuth1
 
 
 def send_tweet(variables, message):
@@ -22,18 +23,17 @@ def send_tweet(variables, message):
         raise Exception("Missing Twitter access token secret")
 
     try:
-        auth = tweepy.OAuthHandler(consumer_key, consumer_secret)
-        auth.set_access_token(
-            access_token,
-            access_token_secret,
+        auth = OAuth1(consumer_key, consumer_secret, access_token, access_token_secret)
+        response = requests.post(
+            "https://api.x.com/2/tweets",
+            auth=auth,
+            json={"text": message},
+            timeout=30,
         )
-
-        api = tweepy.API(auth)
-
-        api.update_status(message)
-
-    except Exception as e:
-        print(e)
+        response.raise_for_status()
+        if not response.json().get("data", {}).get("id"):
+            return {"success": False, "message": "Twitter did not return a post ID"}
+    except requests.RequestException as e:
         return {"success": False, "message": str(e)}
 
     return {
