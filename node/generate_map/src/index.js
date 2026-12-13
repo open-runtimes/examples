@@ -1,4 +1,4 @@
-const { fetch } = require("undici");
+const fetch = require("node-fetch");
 const Ajv = require("ajv");
 
 const ajv = new Ajv({ allErrors: true });
